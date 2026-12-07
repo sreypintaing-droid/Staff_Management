@@ -1,0 +1,50 @@
+services:
+  api:
+    build:
+      context: ./microfinance-backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.aws
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      MONGODB_URI: "${MONGODB_URI:?Set MONGODB_URI in .env.aws}"
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET in .env.aws}"
+      CLIENT_URL: "https://${DOMAIN:?Set DOMAIN in .env.aws}"
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:?Set DOMAIN in .env.aws}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./index.html:/srv/index.html:ro
+      - ./login.html:/srv/login.html:ro
+      - ./pages:/srv/pages:ro
+      - ./assets:/srv/assets:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

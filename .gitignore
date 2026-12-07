@@ -1,0 +1,4 @@
+.env
+.env.aws
+microfinance-backend/.env
+**/node_modules/

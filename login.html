@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102638"><meta name="referrer" content="no-referrer">
+  <title>Sign in · Mekong Microfinance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/dashboard.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
+  <link href="assets/css/premium.css?v=2" rel="stylesheet">
+</head>
+<body class="login-body">
+  <main class="login-layout">
+    <section class="login-showcase">
+      <div class="login-brand"><span class="brand-mark"><i class="bi bi-water"></i></span><span class="brand-copy"><strong>Mekong</strong><small>MICROFINANCE</small></span></div>
+      <div class="showcase-copy"><span class="eyebrow-light"><span></span> FINANCIAL OPERATIONS, SIMPLIFIED</span><h1>Move your community<br><em>forward.</em></h1><p>A clearer view of every customer relationship, every loan, and every repayment — all in one workspace.</p><div class="showcase-metrics"><div><strong>360°</strong><small>Customer visibility</small></div><div><strong>Real-time</strong><small>Portfolio overview</small></div><div><strong>One place</strong><small>Confident decisions</small></div></div></div>
+      <div class="showcase-bottom"><span>Built for responsible lending</span><span><i class="bi bi-shield-check"></i> DEMO ENVIRONMENT</span></div>
+      <div class="showcase-orb orb-one"></div><div class="showcase-orb orb-two"></div><div class="showcase-grid"></div>
+    </section>
+    <section class="login-panel"><div class="login-card-wrap"><div class="login-card-top"><span class="mobile-login-mark"><i class="bi bi-water"></i></span><span class="status-chip"><span></span> Workspace is ready</span></div><h2>Welcome back</h2><p class="login-subtitle" id="loginSubtitle">Sign in to continue to your operations dashboard.</p>
+      <form id="loginForm" novalidate>
+        <div class="mb-3"><label class="form-label" for="loginEmail">Email address</label><div class="input-icon-wrap"><i class="bi bi-envelope"></i><input class="form-control" id="loginEmail" name="email" type="email" placeholder="you@microfinance.test" autocomplete="username" required></div><div class="invalid-feedback">Enter a valid email address.</div></div>
+        <div class="mb-3"><div class="d-flex justify-content-between align-items-center"><label class="form-label" for="loginPassword">Password</label><a href="#forgot" id="forgotPassword" class="form-help-link">Forgot password?</a></div><div class="input-icon-wrap"><i class="bi bi-lock"></i><input class="form-control" id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="password-toggle" id="togglePassword" aria-label="Show password"><i class="bi bi-eye"></i></button></div><div class="invalid-feedback">Password is required.</div></div>
+        <div class="d-flex justify-content-between align-items-center mb-4"><label class="remember-check"><input type="checkbox" id="rememberMe" checked><span></span> Remember me</label><span class="login-secure"><i class="bi bi-shield-lock"></i> Secure sign-in</span></div>
+        <button type="submit" class="btn btn-primary login-submit w-100">Sign in to workspace <i class="bi bi-arrow-right"></i></button><div class="login-error" id="loginError" role="alert"></div>
+      </form>
+      <form id="recoveryForm" class="d-none" novalidate>
+        <div class="mb-3"><label class="form-label" for="recoveryEmail">Account email address</label><div class="input-icon-wrap"><i class="bi bi-envelope"></i><input class="form-control" id="recoveryEmail" name="email" type="email" autocomplete="email" required></div></div>
+        <button type="submit" class="btn btn-primary login-submit w-100">Send reset link <i class="bi bi-arrow-right"></i></button>
+        <button type="button" class="btn btn-link form-help-link mt-2 px-0" data-auth-mode="login">Back to sign in</button>
+      </form>
+      <form id="passwordResetForm" class="d-none" novalidate>
+        <div class="mb-3"><label class="form-label" for="newPassword">New password</label><input class="form-control" id="newPassword" name="newPassword" type="password" minlength="12" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{12,128}" autocomplete="new-password" required></div>
+        <div class="mb-3"><label class="form-label" for="confirmPassword">Confirm new password</label><input class="form-control" id="confirmPassword" name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div>
+        <button type="submit" class="btn btn-primary login-submit w-100">Reset password <i class="bi bi-arrow-right"></i></button>
+        <button type="button" class="btn btn-link form-help-link mt-2 px-0" data-auth-mode="login">Back to sign in</button>
+      </form>
+      <div class="login-error" id="recoveryMessage" role="status" aria-live="polite"></div>
+      <div class="demo-access" id="demoAccess"><div class="demo-access-head"><span>DEMO ACCESS</span><span>Use any sample role</span></div><div class="demo-account-grid"><button type="button" data-demo-user="admin@microfinance.test"><span class="demo-role-icon admin"><i class="bi bi-shield-check"></i></span><span><strong>Administrator</strong><small>Full access</small></span><i class="bi bi-arrow-up-right ms-auto"></i></button><button type="button" data-demo-user="loan@microfinance.test"><span class="demo-role-icon officer"><i class="bi bi-person-badge"></i></span><span><strong>Loan Officer</strong><small>Customer & loans</small></span><i class="bi bi-arrow-up-right ms-auto"></i></button><button type="button" data-demo-user="finance@microfinance.test"><span class="demo-role-icon finance"><i class="bi bi-cash-coin"></i></span><span><strong>Finance Staff</strong><small>Payments & reports</small></span><i class="bi bi-arrow-up-right ms-auto"></i></button><button type="button" data-demo-user="manager@microfinance.test"><span class="demo-role-icon manager"><i class="bi bi-clipboard2-check"></i></span><span><strong>Branch Manager</strong><small>Review & approve</small></span><i class="bi bi-arrow-up-right ms-auto"></i></button></div><p class="demo-password-hint"><i class="bi bi-info-circle"></i> Seed development accounts use password: <strong>DemoPassword@123</strong></p></div>
+      <div class="login-footer"><span>© <span id="loginYear"></span> Mekong Microfinance</span><span>Privacy · Terms</span></div>
+    </div></section>
+  </main>
+  <script src="assets/js/mock-data.js"></script><script src="assets/js/core.js"></script><script src="assets/js/api.js"></script><script src="assets/js/auth.js"></script>
+</body></html>

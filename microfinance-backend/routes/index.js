@@ -1,0 +1,35 @@
+const express = require('express');
+const authRoutes = require('./authRoutes');
+const userRoutes = require('./userRoutes');
+const branchRoutes = require('./branchRoutes');
+const systemSettingRoutes = require('./systemSettingRoutes');
+const customerRoutes = require('./customerRoutes');
+const loanRoutes = require('./loanRoutes');
+const disbursementRoutes = require('./disbursementRoutes');
+const repaymentRoutes = require('./repaymentRoutes');
+const paymentRoutes = require('./paymentRoutes');
+const receiptRoutes = require('./receiptRoutes');
+const overdueRoutes = require('./overdueRoutes');
+const reportRoutes = require('./reportRoutes');
+const dashboardRoutes = require('./dashboardRoutes');
+const bootstrapController = require('../controllers/bootstrapController');
+const { authenticate } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+
+const router = express.Router();
+router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
+router.use('/branches', branchRoutes);
+router.use('/settings', systemSettingRoutes);
+router.use('/customers', customerRoutes);
+router.use('/loans', loanRoutes);
+router.use('/disbursements', disbursementRoutes);
+router.use('/repayments', repaymentRoutes);
+router.use('/payments', paymentRoutes);
+router.use('/receipts', receiptRoutes);
+router.use('/overdue', overdueRoutes);
+router.use('/reports', reportRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.get('/bootstrap', authenticate, authorize('admin', 'loan_officer', 'finance_staff', 'branch_manager'), bootstrapController.loadSnapshot);
+
+module.exports = router;
